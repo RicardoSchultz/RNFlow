@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RNFlow — Automação de processos, Power Apps, Power Automate, SharePoint e sustentação Power Platform." />
+  <title>RNFlow | Automação de Processos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#07111f;
+      --navy-2:#0c1d31;
+      --blue:#1473e6;
+      --blue-2:#2e90ff;
+      --cyan:#57c7ff;
+      --text:#172333;
+      --muted:#667386;
+      --line:#e7edf4;
+      --bg:#f7faff;
+      --white:#fff;
+      --shadow:0 20px 60px rgba(7,17,31,.10);
+      --radius:24px;
+      --container:1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Poppins",sans-serif;
+      color:var(--text);
+      background:var(--white);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    .container{width:min(var(--container),calc(100% - 40px));margin:auto}
+
+    /* HEADER */
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      z-index:1000;
+      transition:.3s;
+    }
+    header.scrolled{
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(7,17,31,.08);
+    }
+    .nav{
+      height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:30px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:25px;
+      font-weight:800;
+      letter-spacing:-1px;
+      color:#fff;
+    }
+    header.scrolled .logo{color:var(--navy)}
+    .logo-mark{
+      width:34px;height:34px;
+      border-radius:10px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#fff;
+      font-weight:800;
+      box-shadow:0 8px 25px rgba(20,115,230,.28);
+    }
+    nav ul{display:flex;list-style:none;gap:34px}
+    nav a{
+      color:rgba(255,255,255,.82);
+      font-size:14px;font-weight:500;
+      transition:.25s;
+    }
+    header.scrolled nav a{color:#445164}
+    nav a:hover{color:var(--blue-2)}
+    .nav-cta{
+      padding:12px 20px;
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:100px;
+      color:#fff!important;
+    }
+    header.scrolled .nav-cta{
+      border-color:var(--blue);
+      color:var(--blue)!important;
+    }
+    .menu-btn{
+      display:none;
+      border:0;background:none;
+      color:#fff;font-size:26px;cursor:pointer;
+    }
+    header.scrolled .menu-btn{color:var(--navy)}
+
+    /* HERO */
+    .hero{
+      min-height:790px;
+      padding:150px 0 100px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 35%,rgba(46,144,255,.20),transparent 30%),
+        radial-gradient(circle at 15% 85%,rgba(87,199,255,.10),transparent 25%),
+        linear-gradient(135deg,#06101d 0%,#0b1e34 58%,#07111f 100%);
+      color:#fff;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:70px 70px;
+      mask-image:linear-gradient(to bottom,black,transparent 90%);
+    }
+    .hero-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:70px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:#8dd7ff;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      margin-bottom:20px;
+    }
+    .eyebrow::before{
+      content:"";
+      width:28px;height:2px;
+      background:var(--blue-2);
+    }
+    h1{
+      font-size:clamp(42px,5vw,72px);
+      line-height:1.06;
+      letter-spacing:-3px;
+      margin-bottom:25px;
+    }
+    h1 span{
+      background:linear-gradient(90deg,#fff,#75ccff);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .hero-copy{
+      max-width:620px;
+      color:#b9c7d7;
+      font-size:17px;
+      line-height:1.85;
+      margin-bottom:34px;
+    }
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:14px 23px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:600;
+      border:1px solid transparent;
+      transition:.25s;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--blue),var(--blue-2));
+      color:#fff;
+      box-shadow:0 14px 35px rgba(20,115,230,.28);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(20,115,230,.38)}
+    .btn-outline{
+      border-color:rgba(255,255,255,.24);
+      color:#fff;
+      background:rgba(255,255,255,.04);
+    }
+    .btn-outline:hover{background:rgba(255,255,255,.09)}
+
+    .hero-visual{position:relative;min-height:450px}
+    .dashboard{
+      position:absolute;
+      width:100%;
+      max-width:500px;
+      right:0;top:25px;
+      padding:22px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:28px;
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(18px);
+      box-shadow:0 35px 80px rgba(0,0,0,.30);
+      transform:rotate(2deg);
+    }
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .dash-title{font-size:13px;color:#c9d5e2}
+    .dot{width:9px;height:9px;border-radius:50%;background:#63d5a0;box-shadow:0 0 15px #63d5a0}
+    .metric{
+      padding:20px;
+      border-radius:18px;
+      background:rgba(255,255,255,.07);
+      margin-bottom:12px;
+    }
+    .metric small{color:#91a1b3;font-size:11px}
+    .metric strong{display:block;font-size:28px;margin-top:4px}
+    .bars{display:flex;gap:8px;height:95px;align-items:end;margin-top:16px}
+    .bar{
+      flex:1;
+      border-radius:7px 7px 2px 2px;
+      background:linear-gradient(to top,var(--blue),var(--cyan));
+      opacity:.9;
+    }
+    .floating-card{
+      position:absolute;
+      left:-35px;
+      bottom:30px;
+      padding:18px 20px;
+      background:#fff;
+      color:var(--text);
+      border-radius:18px;
+      box-shadow:0 20px 50px rgba(0,0,0,.22);
+      min-width:190px;
+      animation:float 4s ease-in-out infinite;
+    }
+    .floating-card small{display:block;color:var(--muted);font-size:11px}
+    .floating-card strong{font-size:19px}
+    @keyframes float{50%{transform:translateY(-10px)}}
+
+    /* SECTIONS */
+    section{padding:110px 0}
+    .section-head{max-width:700px;margin-bottom:55px}
+    .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    .section-label{
+      color:var(--blue);
+      text-transform:uppercase;
+      letter-spacing:1.8px;
+      font-size:11px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    h2{
+      font-size:clamp(32px,4vw,50px);
+      line-height:1.12;
+      letter-spacing:-2px;
+      margin-bottom:17px;
+    }
+    .section-head p{color:var(--muted);font-size:16px}
+
+    /* SERVICES */
+    .services{background:var(--bg)}
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .service{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:32px;
+      min-height:280px;
+      transition:.3s;
+      position:relative;
+      overflow:hidden;
+    }
+    .service::after{
+      content:"";
+      position:absolute;
+      width:110px;height:110px;
+      border-radius:50%;
+      background:rgba(20,115,230,.07);
+      right:-40px;bottom:-40px;
+      transition:.3s;
+    }
+    .service:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#d6e7fb}
+    .service:hover::after{transform:scale(1.4)}
+    .icon{
+      width:52px;height:52px;
+      display:grid;place-items:center;
+      border-radius:15px;
+      background:#edf6ff;
+      color:var(--blue);
+      font-size:21px;
+      font-weight:700;
+      margin-bottom:24px;
+    }
+    .service h3{font-size:20px;margin-bottom:10px}
+    .service p{color:var(--muted);font-size:14px;line-height:1.8}
+
+    /* PLATFORM */
+    .platform{
+      background:#fff;
+      overflow:hidden;
+    }
+    .platform-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:80px;
+      align-items:center;
+    }
+    .platform-list{display:grid;gap:15px}
+    .platform-item{
+      display:grid;
+      grid-template-columns:52px 1fr;
+      gap:18px;
+      padding:20px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      transition:.25s;
+    }
+    .platform-item:hover{border-color:#cfe4fa;box-shadow:0 12px 35px rgba(20,115,230,.08)}
+    .platform-item .icon{margin:0;width:48px;height:48px}
+    .platform-item h3{font-size:16px;margin-bottom:4px}
+    .platform-item p{font-size:13px;color:var(--muted)}
+
+    .platform-visual{
+      position:relative;
+      min-height:490px;
+      border-radius:32px;
+      background:linear-gradient(145deg,#081523,#102b48);
+      overflow:hidden;
+      padding:42px;
+      color:#fff;
+    }
+    .platform-visual::before{
+      content:"";
+      position:absolute;
+      width:360px;height:360px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:50%;
+      right:-120px;top:-100px;
+    }
+    .platform-visual h3{font-size:31px;line-height:1.2;max-width:380px;position:relative}
+    .platform-visual p{color:#a9b9c9;max-width:400px;margin-top:15px;position:relative}
+    .tech-orbit{position:absolute;right:55px;bottom:50px;width:260px;height:260px;border:1px solid rgba(255,255,255,.15);border-radius:50%}
+    .tech-orbit::before,.tech-orbit::after{
+      content:"";
+      position:absolute;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:50%;
+      inset:28px;
+    }
+    .tech-orbit::after{inset:70px}
+    .tech-node{
+      position:absolute;
+      display:grid;place-items:center;
+      width:64px;height:64px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      box-shadow:0 15px 40px rgba(20,115,230,.35);
+      font-size:11px;font-weight:700;
+      text-align:center;
+    }
+    .node-1{top:-25px;left:98px}
+    .node-2{right:-22px;top:98px}
+    .node-3{bottom:-25px;left:98px}
+    .node-4{left:-22px;top:98px}
+
+    /* PROCESS */
+    .process{background:var(--navy);color:#fff}
+    .process .section-head p{color:#9eafc1}
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:0;
+      position:relative;
+    }
+    .process-grid::before{
+      content:"";
+      position:absolute;
+      top:32px;left:10%;right:10%;
+      height:1px;
+      background:rgba(255,255,255,.14);
+    }
+    .step{position:relative;padding:0 20px;text-align:center}
+    .step-number{
+      width:64px;height:64px;
+      margin:0 auto 24px;
+      display:grid;place-items:center;
+      border-radius:50%;
+      background:#102b48;
+      border:1px solid rgba(255,255,255,.16);
+      color:#72ccff;
+      font-weight:700;
+      position:relative;
+      z-index:2;
+    }
+    .step h3{font-size:17px;margin-bottom:8px}
+    .step p{font-size:13px;color:#93a7ba}
+
+    /* CASES */
+    .cases{background:var(--bg)}
+    .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .case{
+      min-height:330px;
+      padding:34px;
+      border-radius:26px;
+      background:#fff;
+      border:1px solid var(--line);
+      position:relative;
+      overflow:hidden;
+      transition:.3s;
+    }
+    .case:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .case-number{font-size:12px;color:var(--blue);font-weight:700}
+    .case h3{font-size:26px;letter-spacing:-.8px;margin:18px 0 10px}
+    .case p{color:var(--muted);max-width:480px;font-size:14px}
+    .tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
+    .tag{
+      padding:7px 11px;
+      border-radius:100px;
+      background:#edf6ff;
+      color:#1768bb;
+      font-size:11px;font-weight:600;
+    }
+    .case-shape{
+      position:absolute;
+      width:190px;height:190px;
+      border-radius:50%;
+      right:-70px;bottom:-80px;
+      background:linear-gradient(135deg,rgba(20,115,230,.12),rgba(87,199,255,.04));
+    }
+
+    /* DIFFERENTIAL */
+    .differential-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+    .check-list{display:grid;gap:18px}
+    .check{
+      display:flex;
+      gap:15px;
+      align-items:flex-start;
+    }
+    .check-mark{
+      flex:0 0 28px;width:28px;height:28px;
+      display:grid;place-items:center;
+      border-radius:9px;
+      background:#eaf5ff;color:var(--blue);
+      font-size:13px;font-weight:700;
+    }
+    .check h3{font-size:16px;margin-bottom:3px}
+    .check p{font-size:13px;color:var(--muted)}
+    .quote-box{
+      padding:45px;
+      border-radius:30px;
+      background:linear-gradient(145deg,#081523,#12304e);
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .quote-box::after{
+      content:"";
+      position:absolute;
+      width:250px;height:250px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:50%;
+      right:-100px;bottom:-120px;
+    }
+    .quote-box .quote{
+      font-size:28px;
+      line-height:1.35;
+      letter-spacing:-1px;
+      position:relative;
+      z-index:1;
+    }
+    .quote-box span{display:block;color:#82ceff;font-size:12px;margin-top:25px}
+
+    /* CTA */
+    .cta{
+      padding:85px 0;
+      background:linear-gradient(135deg,#0a67d1,#1b86ed);
+      color:#fff;
+    }
+    .cta-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+    }
+    .cta h2{max-width:650px;margin:0}
+    .cta p{color:#dceeff;margin-top:12px}
+    .cta .btn{background:#fff;color:#1166bf}
+
+    /* CONTACT */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:70px;
+    }
+    .contact-info p{color:var(--muted);font-size:14px}
+    .contact-items{margin-top:35px;display:grid;gap:20px}
+    .contact-item strong{display:block;font-size:14px}
+    .contact-item span{font-size:13px;color:var(--muted)}
+    form{
+      padding:35px;
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:0 18px 50px rgba(7,17,31,.06);
+    }
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:600;color:#445164}
+    input,textarea{
+      width:100%;
+      border:1px solid #dce4ed;
+      background:#fbfdff;
+      border-radius:11px;
+      padding:13px 14px;
+      outline:none;
+      transition:.2s;
+      color:var(--text);
+    }
+    textarea{min-height:130px;resize:vertical}
+    input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,115,230,.08)}
+    form .btn{margin-top:8px;width:100%}
+
+    /* FOOTER */
+    footer{
+      background:#050d17;
+      color:#fff;
+      padding:55px 0 25px;
+    }
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      gap:50px;
+      padding-bottom:40px;
+      border-bottom:1px solid rgba(255,255,255,.09);
+    }
+    .footer-brand{max-width:380px}
+    .footer-brand p{color:#8797a9;font-size:13px;margin-top:15px}
+    .footer-links{display:flex;gap:65px}
+    .footer-links h4{font-size:12px;margin-bottom:15px}
+    .footer-links a{display:block;color:#8797a9;font-size:12px;margin:9px 0}
+    .footer-bottom{
+      padding-top:22px;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      color:#687789;
+      font-size:11px;
+    }
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      nav ul{display:none}
+      .menu-btn{display:block}
+      .nav-cta{display:none}
+      .hero{min-height:auto;padding-top:135px}
+      .hero-grid,.platform-grid,.differential-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:390px}
+      .service-grid{grid-template-columns:1fr 1fr}
+      .process-grid{grid-template-columns:1fr 1fr;gap:40px}
+      .process-grid::before{display:none}
+      .case-grid{grid-template-columns:1fr}
+      .cta-inner{flex-direction:column;align-items:flex-start}
+      .footer-top{flex-direction:column}
+    }
+    @media(max-width:600px){
+      .container{width:min(var(--container),calc(100% - 28px))}
+      section{padding:75px 0}
+      h1{letter-spacing:-2px}
+      .hero-copy{font-size:15px}
+      .hero-visual{min-height:350px}
+      .dashboard{transform:none;top:15px}
+      .floating-card{left:5px;bottom:5px}
+      .service-grid,.form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .platform-visual{min-height:400px;padding:30px}
+      .tech-orbit{right:-5px;bottom:20px}
+      .process-grid{grid-template-columns:1fr}
+      .case{min-height:290px}
+      .quote-box{padding:30px}
+      .quote-box .quote{font-size:23px}
+      .footer-links{gap:35px;flex-wrap:wrap}
+      .footer-bottom{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <a class="logo" href="#inicio">
+      <img src="images/Logo1.png" alt="Girl in a jacket" width="250" height="80">
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#tecnologia">Tecnologia</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <!--<li><a href="#contato" class="nav-cta" >Fale conosco</a></li> -->
+      </ul>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Automação & Power Platform</div>
+        <h1>Transformamos processos em <span>soluções digitais.</span></h1>
+        <p class="hero-copy">
+          Desenvolvemos aplicações e automações com Microsoft Power Platform,
+          SharePoint e Power Apps para reduzir tarefas manuais, organizar
+          informações e tornar sua operação mais eficiente.
+        </p>
+
+        <div class="actions">
+          <a href="#contato" class="btn btn-primary">Fale conosco →</a>
+          <a href="#solucoes" class="btn btn-outline">Conheça nossas soluções</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="dashboard">
+          <div class="dash-top">
+            <span class="dash-title">Visão da operação</span>
+            <span class="dot"></span>
+          </div>
+          <div class="metric">
+            <small>Processos automatizados</small>
+            <strong>+85%</strong>
+          </div>
+          <div class="metric">
+            <small>Fluxos em execução</small>
+            <strong>24 / 7</strong>
+            <div class="bars">
+              <span class="bar" style="height:35%"></span>
+              <span class="bar" style="height:54%"></span>
+              <span class="bar" style="height:44%"></span>
+              <span class="bar" style="height:78%"></span>
+              <span class="bar" style="height:62%"></span>
+              <span class="bar" style="height:91%"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card">
+          <small>Eficiência operacional</small>
+          <strong>Processos mais simples.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="solucoes">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Nossas soluções</div>
+        <h2>Tecnologia aplicada ao seu processo.</h2>
+        <p>
+          Criamos soluções sob medida para transformar atividades manuais
+          em processos digitais mais rápidos, organizados e rastreáveis.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service reveal">
+          <div class="icon">PA</div>
+          <h3>Power Apps</h3>
+          <p>
+            Desenvolvemos aplicações corporativas personalizadas para
+            digitalizar processos e facilitar a experiência dos usuários.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">⚡</div>
+          <h3>Power Automate</h3>
+          <p>
+            Automatizamos aprovações, notificações, integrações e tarefas
+            repetitivas conectando pessoas, sistemas e informações.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">SP</div>
+          <h3>SharePoint</h3>
+          <p>
+            Estruturamos listas, bibliotecas, portais e ambientes para
+            organizar informações e centralizar processos.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">↗</div>
+          <h3>Automação de Processos</h3>
+          <p>
+            Mapeamos atividades manuais e transformamos etapas repetitivas
+            em fluxos digitais mais eficientes.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">◫</div>
+          <h3>Aplicações Corporativas</h3>
+          <p>
+            Criamos experiências digitais para áreas administrativas,
+            operações, RH, financeiro, projetos e outras necessidades.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">✓</div>
+          <h3>Sustentação Power Platform</h3>
+          <p>
+            Mantemos e evoluímos soluções existentes, corrigindo problemas,
+            implementando melhorias e apoiando a continuidade da operação.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM -->
+  <section class="platform" id="tecnologia">
+    <div class="container platform-grid">
+      <div class="section-head reveal">
+        <div class="section-label">Microsoft Power Platform</div>
+        <h2>Um ecossistema para transformar sua operação.</h2>
+        <p>
+          Utilizamos as principais tecnologias do ecossistema Microsoft para
+          construir soluções conectadas e alinhadas às necessidades do negócio.
+        </p>
+
+        <div class="platform-list" style="margin-top:30px">
+
+          <div class="platform-item">
+            <div class="icon">PA</div>
+            <div>
+              <h3>Power Apps</h3>
+              <p>Aplicações personalizadas para processos internos.</p>
+            </div>
+          </div>
+
+          <div class="platform-item">
+            <div class="icon">⚡</div>
+            <div>
+              <h3>Power Automate</h3>
+              <p>Automação de tarefas, aprovações e integrações.</p>
+            </div>
+          </div>
+
+          <div class="platform-item">
+            <div class="icon">SP</div>
+            <div>
+              <h3>SharePoint</h3>
+              <p>Gestão de informações, documentos e processos.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="platform-visual reveal">
+        <h3>Conecte processos, pessoas e tecnologia.</h3>
+        <p>
+          Da primeira etapa do processo até a conclusão, criamos soluções
+          que conectam as informações necessárias para sua operação.
+        </p>
+
+        <div class="tech-orbit">
+          <div class="tech-node node-1">POWER<br>APPS</div>
+          <div class="tech-node node-2">POWER<br>AUTOMATE</div>
+          <div class="tech-node node-3">SHARE<br>POINT</div>
+          <div class="tech-node node-4">PROCESSO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="processo">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="section-label">Como trabalhamos</div>
+        <h2>Do problema à solução.</h2>
+        <p>
+          Um processo estruturado para entender sua necessidade,
+          desenvolver a solução e acompanhar sua evolução.
+        </p>
+      </div>
+
+      <div class="process-grid">
+
+        <div class="step reveal">
+          <div class="step-number">01</div>
+          <h3>Entendimento</h3>
+          <p>Conhecemos seu processo, suas dores e seus objetivos.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">02</div>
+          <h3>Desenvolvimento</h3>
+          <p>Construímos uma solução alinhada à sua realidade.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">03</div>
+          <h3>Automação</h3>
+          <p>Eliminamos tarefas repetitivas e conectamos as etapas.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">04</div>
+          <h3>Evolução</h3>
+          <p>Apoiamos melhorias e a continuidade da solução.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="cases" id="cases">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Experiência</div>
+        <h2>Projetos que transformam processos.</h2>
+        <p>
+          Exemplos de aplicações e automações que podem ser desenvolvidas
+          para diferentes áreas da organização.
+        </p>
+      </div>
+
+      <div class="case-grid">
+
+        <article class="case reveal">
+          <span class="case-number">CASE 01</span>
+          <h3>Gestão de Reembolsos</h3>
+          <p>
+            Digitalização de solicitações, despesas, aprovações,
+            acompanhamento e geração de informações do processo.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Power Apps</span>
+            <span class="tag">SharePoint</span>
+            <span class="tag">Power Automate</span>
+          </div>
+          <div class="case-shape"></div>
+        </article>
+
+        <article class="case reveal">
+          <span class="case-number">CASE 02</span>
+          <h3>Central de Solicitações</h3>
+          <p>
+            Centralização de demandas em uma aplicação com acompanhamento
+            de status, responsáveis, filtros e etapas do processo.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Power Apps</span>
+            <span class="tag">SharePoint</span>
+          </div>
+          <div class="case-shape"></div>
+        </article>
+
+        <article class="case reveal">
+          <span class="case-number">CASE 03</span>
+          <h3>Gestão de Projetos e Artigos</h3>
+          <p>
+            Organização de informações, pesquisadores, projetos e artigos
+            em uma experiência digital centralizada.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Power Apps</span>
+            <span class="tag">SharePoint</span>
+          </div>
+          <div class="case-shape"></div>
+        </article>
+
+        <article class="case reveal">
+          <span class="case-number">CASE 04</span>
+          <h3>Automação de Processos</h3>
+          <p>
+            Fluxos para notificações, aprovações, atualização de registros,
+            tratamento de documentos e integração entre etapas.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Power Automate</span>
+            <span class="tag">SharePoint</span>
+          </div>
+          <div class="case-shape"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIAL -->
+  <section>
+    <div class="container differential-grid">
+      <div class="section-head reveal">
+        <div class="section-label">Nosso diferencial</div>
+        <h2>Não entregamos apenas tecnologia.</h2>
+        <p>
+          Entendemos o processo antes de construir a solução.
+          O objetivo é fazer a tecnologia trabalhar a favor da operação.
+        </p>
+
+        <div class="check-list" style="margin-top:32px">
+          <div class="check">
+            <div class="check-mark">✓</div>
+            <div>
+              <h3>Foco no processo</h3>
+              <p>Entendemos como a atividade funciona antes de automatizá-la.</p>
+            </div>
+          </div>
+
+          <div class="check">
+            <div class="check-mark">✓</div>
+            <div>
+              <h3>Soluções sob medida</h3>
+              <p>Desenvolvemos de acordo com a realidade de cada operação.</p>
+            </div>
+          </div>
+
+          <div class="check">
+            <div class="check-mark">✓</div>
+            <div>
+              <h3>Ecossistema Microsoft</h3>
+              <p>Utilizamos ferramentas que podem se integrar ao ambiente existente.</p>
+            </div>
+          </div>
+
+          <div class="check">
+            <div class="check-mark">✓</div>
+            <div>
+              <h3>Evolução contínua</h3>
+              <p>A solução pode acompanhar as novas necessidades do negócio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box reveal">
+        <div class="quote">
+          “O melhor processo é aquele que deixa de depender de tarefas manuais.”
+        </div>
+        <span>RNFlow · Automação de Processos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <div>
+        <h2>Seu processo pode ser mais simples.</h2>
+        <p>Vamos transformar sua operação em uma solução digital?</p>
+      </div>
+      <a href="https://wa.me/48991900874" class="btn">Fale com a RNFlow →</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+<!-- precisa ajuste -->
+  <!-- <section id="contato">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Contato</div>
+        <h2>Vamos conversar sobre seu processo?</h2>
+        <p>
+          Conte um pouco sobre sua necessidade. Podemos avaliar o processo
+          e identificar oportunidades de automação e digitalização.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <strong>E-mail</strong>
+            <span>ricardo@rnflow.com.br</span>
+          </div>
+          <div class="contact-item">
+            <strong>Atendimento</strong>
+            <span>Soluções corporativas e Power Platform</span>
+          </div>
+          <div class="contact-item">
+            <strong>Especialidades</strong>
+            <span>Power Apps · Power Automate · SharePoint</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nome</label>
+            <input id="name" name="name" type="text" placeholder="Seu nome" required>
+          </div>
+
+          <div class="field">
+            <label for="company">Empresa</label>
+            <input id="company" name="company" type="text" placeholder="Sua empresa">
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="seu@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Telefone</label>
+            <input id="phone" name="phone" type="tel" placeholder="(00) 00000-0000">
+          </div>
+
+          <div class="field full">
+            <label for="message">Como podemos ajudar?</label>
+            <textarea id="message" name="message" placeholder="Descreva brevemente seu processo ou necessidade..." required></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Enviar mensagem →</button>
+      </form>
+    </div>
+  </section>-->
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#inicio">
+          <span class="logo-mark">R</span>
+          RNFlow
+        </a>
+        <p>
+          Automação de processos e desenvolvimento de soluções corporativas
+          com Microsoft Power Platform.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Soluções</h4>
+          <a href="#solucoes">Power Apps</a>
+          <a href="#solucoes">Power Automate</a>
+          <a href="#solucoes">SharePoint</a>
+          <a href="#solucoes">Sustentação</a>
+        </div>
+
+        <div>
+          <h4>Empresa</h4>
+          <a href="#tecnologia">Tecnologia</a>
+          <a href="#processo">Como trabalhamos</a>
+          <a href="#cases">Cases</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 RNFlow. Todos os direitos reservados.</span>
+      <span>Automação · Power Platform · SharePoint</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header
+  const header = document.getElementById("header");
+
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.querySelector("nav ul");
+
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("mobile-open");
+    if (open) {
+      nav.style.display = "flex";
+      nav.style.position = "absolute";
+      nav.style.top = "82px";
+      nav.style.left = "14px";
+      nav.style.right = "14px";
+      nav.style.flexDirection = "column";
+      nav.style.padding = "22px";
+      nav.style.gap = "18px";
+      nav.style.background = "rgba(8,21,35,.97)";
+      nav.style.borderRadius = "18px";
+    } else {
+      nav.removeAttribute("style");
+    }
+  });
+
+  // Reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Demo form
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const company = document.getElementById("company").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const subject = encodeURIComponent("Contato pelo site RNFlow");
+    const body = encodeURIComponent(
+      `Nome: ${name}\n` +
+      `Empresa: ${company}\n` +
+      `E-mail: ${email}\n\n` +
+      `Mensagem:\n${message}`
+    );
+
+    window.location.href = `mailto:contato@rnflow.com.br?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
